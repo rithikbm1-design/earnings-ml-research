@@ -4,6 +4,7 @@ from __future__ import annotations
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -74,7 +75,10 @@ def cumulative_long_short(preds: pd.DataFrame, models: list[str], path) -> None:
     ax.axhline(0, color=TEXT2, linewidth=0.8)
     _style(ax, "Cumulative Q5–Q1 spread in CAR[-1,+1] (out of sample)", "Cumulative spread (%)")
     ax.legend(frameon=False, fontsize=9, loc="upper left")
-    ax.set_xlim(right=max(v[0] for v in ends.values()) + pd.Timedelta(days=700))
+    last = max(v[0] for v in ends.values())
+    ax.set_xlim(right=last + pd.Timedelta(days=700))  # room for the line labels
+    ax.set_xticks([t for t in ax.get_xticks() if t <= mdates.date2num(last)])  # no ticks past the data
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)

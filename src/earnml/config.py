@@ -10,7 +10,7 @@ RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 RESULTS_DIR = ROOT / "results"
 FIGURES_DIR = RESULTS_DIR / "figures"
-UNIVERSE_FILE = ROOT / "config" / "universe.txt"
+UNIVERSE_FILE = ROOT / "config" / "universe_sp500.txt"
 
 # The SEC asks automated clients to identify themselves with a contact address:
 # https://www.sec.gov/os/accessing-edgar-data . Set SEC_USER_AGENT to your own.
@@ -27,7 +27,14 @@ PREDECESSOR_CIKS: dict[str, list[int]] = {
     "DIS": [1001039],    # TWDC Enterprises 18 Corp. (old Walt Disney Co)
     "GOOGL": [1288776],  # GOOGLE INC. -> Alphabet Inc.
     "MDT": [64670],      # MEDTRONIC INC -> Medtronic plc
+    "APA": [6769],       # APACHE CORP -> APA Corp (2021 holding company)
+    "BG": [1144519],     # BUNGE LTD (Bermuda) -> Bunge Global SA (2023 redomicile)
+    "MRVL": [1058057],   # MARVELL TECHNOLOGY GROUP LTD -> Marvell Technology, Inc. (2021)
+    "TPL": [97517],      # TEXAS PACIFIC LAND TRUST -> Texas Pacific Land Corp (2021)
 }
+# Deliberately NOT merged, because the successor is a materially different business:
+# APO (2022 merger with Athene), DOW (old Dow Chemical predates the DowDuPont split),
+# VTRS (Mylan + Upjohn combination).
 
 PRICE_START = "2009-01-01"
 MARKET_TICKER = "SPY"

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+from pathlib import Path
 
 import pandas as pd
 
@@ -125,11 +126,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stage", default="all", choices=["all", "data", "model", "evaluate"])
     ap.add_argument("--tickers", nargs="*", help="override the universe (for quick runs)")
+    ap.add_argument("--universe", type=Path, default=config.UNIVERSE_FILE,
+                    help="ticker list file (default: config/universe_sp500.txt)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     config.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    tickers = args.tickers or config.load_universe()
+    tickers = args.tickers or config.load_universe(args.universe)
     if args.stage in ("all", "data"):
         panel = build_panel(tickers)
     else:

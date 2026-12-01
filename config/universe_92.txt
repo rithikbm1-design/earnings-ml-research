@@ -1,4 +1,4 @@
-# Universe: large US firms that are prominent today, written from memory to
+# ORIGINAL universe (first version of the project): large US firms that are prominent today, written from memory to
 # approximate the S&P 100. NOT checked against an official constituent list.
 # NOTE: choosing firms that are large today introduces survivorship bias - see README.
 AAPL
